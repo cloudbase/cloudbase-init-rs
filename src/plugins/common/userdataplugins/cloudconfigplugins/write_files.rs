@@ -146,6 +146,12 @@ pub fn write_file(path: &Path, content: &[u8], permissions: u32, append: bool) -
         use std::os::unix::fs::PermissionsExt;
         std::fs::set_permissions(path, std::fs::Permissions::from_mode(permissions))?;
     }
+    #[cfg(not(unix))]
+    {
+        // Windows has no direct POSIX mode equivalent; keep the parameter
+        // meaningful while avoiding an unused-variable warning.
+        let _ = permissions;
+    }
     Ok(true)
 }
 

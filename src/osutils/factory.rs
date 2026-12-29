@@ -3,6 +3,7 @@
 use std::sync::Arc;
 
 use crate::osutils::base::OsUtils;
+#[cfg(not(windows))]
 use crate::osutils::posix::PosixUtils;
 
 /// Return the OS utilities implementation for the current platform.

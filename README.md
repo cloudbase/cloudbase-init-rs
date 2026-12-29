@@ -137,6 +137,26 @@ cargo build --release
 ./target/release/cloudbase-init --version
 ```
 
+### Cross-compiling for Windows (GNU toolchain)
+
+The crate cross-compiles to a Windows PE executable from Linux using the
+`x86_64-pc-windows-gnu` target (rustls avoids an OpenSSL dependency):
+
+```bash
+# One-time setup
+apt-get install -y gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64
+rustup target add x86_64-pc-windows-gnu
+
+# Build the Windows executable
+cargo build --release --target x86_64-pc-windows-gnu
+# Output: target/x86_64-pc-windows-gnu/release/cloudbase-init.exe
+```
+
+`.cargo/config.toml` selects `x86_64-w64-mingw32-gcc` as the linker for this
+target.  The resulting executable uses the Windows `OsUtils` implementation;
+Win32-dependent operations that are stubbed in this build return
+`UnsupportedPlatform` as described below.
+
 Library usage:
 
 ```rust
