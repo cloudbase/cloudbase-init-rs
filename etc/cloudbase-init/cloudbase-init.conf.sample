@@ -1,0 +1,637 @@
+[DEFAULT]
+# Allows OS reboots requested by plugins
+# (boolean value)
+#allow_reboot = true
+
+# In case of execution as a service, specifies if the service must be
+# gracefully stopped before exiting
+# (boolean value)
+#stop_service_on_exit = true
+
+# Check if there is a newer version of cloudbase-init available. If this option
+# is activated, a log message will be emitted if there is a newer version
+# available.
+# (boolean value)
+#check_latest_version = false
+
+# Max. number of attempts for fetching metadata in case of transient errors
+# (integer value)
+#retry_count = 5
+
+# Interval between attempts in case of transient errors, expressed in seconds
+# (floating point value)
+#retry_count_interval = 4.0
+
+# Path to "mtools" program suite, used for interacting with VFAT filesystems
+# (string value)
+#mtools_path = <None>
+
+# Path to "bsdtar", used to extract ISO ConfigDrive files
+# (string value)
+#bsdtar_path = bsdtar.exe
+
+# Truncates the hostname to 15 characters for Netbios compatibility
+# (boolean value)
+#netbios_host_name_compatibility = true
+
+# Serial port logging settings. Format: "port,baudrate,parity,bytesize", e.g.:
+# "COM1,115200,N,8". Set to None (default) to disable.
+# (string value)
+#logging_serial_port_settings = <None>
+
+# Activates Windows automatically
+# (boolean value)
+#activate_windows = false
+
+# Sets the KMS product key for this operating system
+# (boolean value)
+#set_kms_product_key = false
+
+# Sets the AVMA product key for this operating system
+# (boolean value)
+#set_avma_product_key = false
+
+# The KMS host address in form <host>[:<port>], e.g: "kmshost:1688"
+# (string value)
+#kms_host = <None>
+
+# Logs the operating system licensing information
+# (boolean value)
+#log_licensing_info = true
+
+# Enables basic authentication for the WinRM HTTPS listener
+# (boolean value)
+#winrm_enable_basic_auth = true
+
+# Configures the WinRM HTTP listener
+# (boolean value)
+#winrm_configure_http_listener = false
+
+# Configures the WinRM HTTPS listener
+# (boolean value)
+#winrm_configure_https_listener = true
+
+# List of volumes that need to be extended if contiguous space is available on
+# the disk. By default all the available volumes can be extended. Volumes must
+# be specified using a comma separated list of volume indexes, e.g.: "1,2"
+# (list value)
+#volumes_to_extend = <None>
+
+# If not None, the SAN policy is set to the given value
+# (string value)
+# Possible values:
+# - OnlineAll
+# - OfflineAll
+# - OfflineShared
+#san_policy = <None>
+
+# Path location containing scripts to be executed when the plugin runs
+# (string value)
+#local_scripts_path = <None>
+
+# Configures the network interfaces MTU based on the values provided via DHCP
+# (boolean value)
+#mtu_use_dhcp_config = true
+
+# User to be added to the system or updated if already existing
+# (string value)
+#username = Admin
+
+# List of local groups to which the user specified in "username" will be added
+# (list value)
+#groups = Administrators
+
+# Renames the builtin admin user instead of creating a new user
+# (boolean value)
+#rename_admin_user = false
+
+# The directory where the Heat configuration files must be saved
+# (string value)
+#heat_config_dir = C:\cfn
+
+# Enables the NTP client service
+# (boolean value)
+#ntp_enable_service = true
+
+# Configures NTP client time synchronization using the NTP servers provided via
+# DHCP
+# (boolean value)
+#ntp_use_dhcp_config = false
+
+# Sets the real time clock to use universal time (True) or local time (False)
+# (boolean value)
+#real_time_clock_utc = false
+
+# Set the password provided in the configuration. If False or no password is
+# provided, a random one will be set
+# (boolean value)
+#inject_user_password = true
+
+# Control the behaviour of what happens at next logon. If this option is set to
+# `always`, then the user will be forced to change the password at next logon.
+# If it is set to `clear_text_injected_only`, then the user will have to change
+# the password only if the password is a clear text password, coming from the
+# metadata. The last option is `no`, when the user is never forced to change
+# the password.
+# (string value)
+# Possible values:
+# - clear_text_injected_only
+# - no
+# - always
+#first_logon_behaviour = clear_text_injected_only
+
+# List of enabled metadata service classes, to be tested for availability in
+# the provided order. The first available service will be used to retrieve
+# metadata
+# (list value)
+#metadata_services = cloudbaseinit.metadata.services.httpservice.HttpService,cloudbaseinit.metadata.services.configdrive.ConfigDriveService,cloudbaseinit.metadata.services.ec2service.EC2Service,cloudbaseinit.metadata.services.maasservice.MaaSHttpService,cloudbaseinit.metadata.services.cloudstack.CloudStack,cloudbaseinit.metadata.services.opennebulaservice.OpenNebulaService
+
+# List of enabled plugin classes, to be executed in the provided order
+# (list value)
+#plugins = cloudbaseinit.plugins.common.mtu.MTUPlugin,cloudbaseinit.plugins.windows.ntpclient.NTPClientPlugin,cloudbaseinit.plugins.common.sethostname.SetHostNamePlugin,cloudbaseinit.plugins.windows.createuser.CreateUserPlugin,cloudbaseinit.plugins.common.networkconfig.NetworkConfigPlugin,cloudbaseinit.plugins.windows.licensing.WindowsLicensingPlugin,cloudbaseinit.plugins.common.sshpublickeys.SetUserSSHPublicKeysPlugin,cloudbaseinit.plugins.windows.extendvolumes.ExtendVolumesPlugin,cloudbaseinit.plugins.common.userdata.UserDataPlugin,cloudbaseinit.plugins.common.setuserpassword.SetUserPasswordPlugin,cloudbaseinit.plugins.windows.winrmlistener.ConfigWinRMListenerPlugin,cloudbaseinit.plugins.windows.winrmcertificateauth.ConfigWinRMCertificateAuthPlugin,cloudbaseinit.plugins.common.localscripts.LocalScriptsPlugin
+
+# List of enabled userdata content plugins
+# (list value)
+#user_data_plugins = cloudbaseinit.plugins.common.userdataplugins.parthandler.PartHandlerPlugin,cloudbaseinit.plugins.common.userdataplugins.cloudconfig.CloudConfigPlugin,cloudbaseinit.plugins.common.userdataplugins.cloudboothook.CloudBootHookPlugin,cloudbaseinit.plugins.common.userdataplugins.shellscript.ShellScriptPlugin,cloudbaseinit.plugins.common.userdataplugins.multipartmixed.MultipartMixedPlugin,cloudbaseinit.plugins.common.userdataplugins.heat.HeatPlugin
+
+# List which contains the name of the cloud config plugins ordered by priority.
+# (list value)
+#cloud_config_plugins = 
+
+# Sets the RDP KeepAlive policy
+# (boolean value)
+#rdp_set_keepalive = true
+
+# Sets the Windows BCD boot status policy
+# (string value)
+# Possible values:
+# - ignoreallfailures
+#bcd_boot_status_policy = <None>
+
+# Enables or disables the BCD auto recovery
+# (boolean value)
+#bcd_enable_auto_recovery = false
+
+# Sets a new random unique id on the boot disk to avoid collisions
+# (boolean value)
+#set_unique_boot_disk_id = true
+
+# The idle timeout, in seconds, before powering off the display. Set 0 to leave
+# the display always on
+# (integer value)
+#display_idle_timeout = 0
+
+# Labels of volumes on which a Windows page file needs to be created. E.g.:
+# "Temporary Storage"
+# (list value)
+#page_file_volume_labels = 
+
+# Volume mount points on which a Windows page file needs to be created. E.g.:
+# "\\?\GLOBALROOT\device\Harddisk1\Partition1\"
+# (list value)
+#page_file_volume_mount_points = 
+
+# Enables or disables TRIM delete notifications for the underlying storage
+# device.
+# (boolean value)
+#trim_enabled = false
+
+# Processes the userdata content based on the type, e.g. executing a PowerShell
+# script
+# (boolean value)
+#process_userdata = true
+
+# Copies the userdata to the given file path. The path can include environment
+# variables that will be expanded, e.g.
+# "%%SYSTEMDRIVE%%\CloudbaseInit\UserData.bin"
+# (string value)
+#userdata_save_path = <None>
+
+# If set, enables or disables automatic operating system updates.
+# (boolean value)
+#enable_automatic_updates = <None>
+
+# Reports to the metadata service that provisioning has started
+# (boolean value)
+#metadata_report_provisioning_started = false
+
+# Reports to the metadata service that provisioning completed successfully or
+# failed
+# (boolean value)
+#metadata_report_provisioning_completed = false
+
+# Ephemeral disk volume label, e.g.: "Temporary Storage"
+# (string value)
+#ephemeral_disk_volume_label = <None>
+
+# Ephemeral disk volume mount point,
+# e.g.:"\\?\GLOBALROOT\device\Harddisk1\Partition1\"
+# (string value)
+#ephemeral_disk_volume_mount_point = <None>
+
+# Ephemeral disk data loss warning path, relative to the ephemeral disk volume
+# path. E.g.: DATALOSS_WARNING_README.txt
+# (string value)
+#ephemeral_disk_data_loss_warning_path = <None>
+
+# The length of the generated password for the user defined by the `username`
+# config option.
+# (integer value)
+#user_password_length = 20
+
+# If set to True, the service user password will be reset at each execution
+# with a new random value of appropriate length and complexity, unless the user
+# is a built-in or domain account.This is needed to avoid "pass the hash"
+# attacks on Windows cloned instances.
+# (boolean value)
+#reset_service_password = true
+
+# If set to true, the logging level will be set to DEBUG instead of the default
+# INFO level.
+# (boolean value)
+#debug = false
+
+# If set to true, the logging level will be set to VERBOSE instead of the
+# default INFO level.
+# (boolean value)
+#verbose = false
+
+# The name of a logging configuration file. This file is appended to any
+# existing logging configuration files. For details about logging configuration
+# files, see the Python logging module documentation. Note that when logging
+# configuration files are used then all logging configuration is set in the
+# configuration file and other logging configuration options are ignored (for
+# example, log-date-format).
+# (string value)
+# Deprecated: this option is deprecated.
+#log_config_append = <None>
+
+# Defines the format string for %(asctime)s in log records. Default:
+# %(default)s . This option is ignored if log_config_append is set.
+# (string value)
+#log_date_format = %Y-%m-%d %H:%M:%S
+
+# (Optional) Name of log file to send logging output to. If no default is set,
+# logging will go to stderr as defined by use_stderr. This option is ignored if
+# log_config_append is set.
+# (string value)
+# Deprecated: this option is deprecated.
+#log_file = <None>
+
+# (Optional) The base directory used for relative log_file paths. This option
+# is ignored if log_config_append is set.
+# (string value)
+# Deprecated: this option is deprecated.
+#log_dir = <None>
+
+# Use syslog for logging. Existing syslog format is DEPRECATED and will be
+# changed later to honor RFC5424. This option is ignored if log_config_append
+# is set.
+# (boolean value)
+#use_syslog = false
+
+# Enable journald for logging. If running in a systemd environment you may wish
+# to enable journal support. Doing so will use the journal native protocol
+# which includes structured metadata in addition to log messages.This option is
+# ignored if log_config_append is set.
+# (boolean value)
+#use_journal = false
+
+# Syslog facility to receive log lines. This option is ignored if
+# log_config_append is set.
+# (string value)
+#syslog_log_facility = LOG_USER
+
+# Use JSON formatting for logging. This option is ignored if log_config_append
+# is set.
+# (boolean value)
+#use_json = false
+
+# Log output to standard error. This option is ignored if log_config_append is
+# set.
+# (boolean value)
+#use_stderr = false
+
+# (Optional) Set the 'color' key according to log levels. This option takes
+# effect only when logging to stderr or stdout is used. This option is ignored
+# if log_config_append is set.
+# (boolean value)
+#log_color = false
+
+# The amount of time before the log files are rotated. This option is ignored
+# unless log_rotation_type is set to "interval".
+# (integer value)
+#log_rotate_interval = 1
+
+# Rotation interval type. The time of the last file change (or the time when
+# the service was started) is used when scheduling the next rotation.
+# (string value)
+#log_rotate_interval_type = days
+
+# Maximum number of rotated log files.
+# (integer value)
+#max_logfile_count = 30
+
+# Log file maximum size in MB. This option is ignored if "log_rotation_type" is
+# not set to "size".
+# (integer value)
+#max_logfile_size_mb = 200
+
+# Log rotation type.
+# (string value)
+#log_rotation_type = none
+
+# Format string to use for log messages with context. Used by
+# oslo_log.formatters.ContextFormatter
+# (string value)
+#logging_context_format_string = %(asctime)s.%(msecs)03d %(process)d %(levelname)s %(name)s [%(global_request_id)s %(request_id)s %(user_identity)s] %(instance)s%(message)s
+
+# Format string to use for log messages when context is undefined. Used by
+# oslo_log.formatters.ContextFormatter
+# (string value)
+#logging_default_format_string = %(asctime)s.%(msecs)03d %(process)d %(levelname)s %(name)s [-] %(instance)s%(message)s
+
+# Additional data to append to log message when logging level for the message
+# is DEBUG. Used by oslo_log.formatters.ContextFormatter
+# (string value)
+#logging_debug_format_suffix = %(funcName)s %(pathname)s:%(lineno)d
+
+# Prefix each line of exception output with this format. Used by
+# oslo_log.formatters.ContextFormatter
+# (string value)
+#logging_exception_prefix = %(asctime)s.%(msecs)03d %(process)d ERROR %(name)s %(instance)s
+
+# Defines the format string for %(user_identity)s that is used in
+# logging_context_format_string. Used by oslo_log.formatters.ContextFormatter
+# (string value)
+#logging_user_identity_format = %(user)s %(project)s %(domain)s %(system_scope)s %(user_domain)s %(project_domain)s
+
+# List of package logging levels in logger=LEVEL pairs. This option is ignored
+# if log_config_append is set.
+# (list value)
+#default_log_levels = amqp=WARN,boto=WARN,sqlalchemy=WARN,suds=INFO,oslo.messaging=INFO,oslo_messaging=INFO,iso8601=WARN,requests.packages.urllib3.connectionpool=WARN,urllib3.connectionpool=WARN,websocket=WARN,requests.packages.urllib3.util.retry=WARN,urllib3.util.retry=WARN,keystonemiddleware=WARN,routes.middleware=WARN,stevedore=WARN,taskflow=WARN,keystoneauth=WARN,oslo.cache=INFO,oslo_policy=INFO,dogpile.core.dogpile=INFO
+
+# Enables or disables publication of error events.
+# (boolean value)
+#publish_errors = false
+
+# The format for an instance that is passed with the log message.
+# (string value)
+#instance_format = [instance: %(uuid)s] 
+
+# The format for an instance UUID that is passed with the log message.
+# (string value)
+#instance_uuid_format = [instance: %(uuid)s] 
+
+# Interval, number of seconds, of log rate limiting.
+# (integer value)
+#rate_limit_interval = 0
+
+# Maximum number of logged messages per rate_limit_interval.
+# (integer value)
+#rate_limit_burst = 0
+
+# Log level name used by rate limiting. Logs with level greater or equal to
+# rate_limit_except_level are not filtered. An empty string means that all
+# levels are filtered.
+# (string value)
+#rate_limit_except_level = CRITICAL
+
+# Enables or disables fatal status of deprecations.
+# (boolean value)
+#fatal_deprecations = false
+
+# Uses logging.handlers.WatchedFileHandler.
+# (boolean value)
+#watch_log_file = false
+
+# (Optional) Use keystone keyring to store passwords.
+# (boolean value)
+#use_keyring = false
+
+
+[config_drive]
+# Cloud Config Options
+# Look for an ISO config drive in raw HDDs
+# (boolean value)
+# Deprecated: this option is deprecated.
+#raw_hdd = true
+
+# Look for a config drive in the attached cdrom drives
+# (boolean value)
+# Deprecated: this option is deprecated.
+#cdrom = true
+
+# Look for a config drive in VFAT filesystems
+# (boolean value)
+# Deprecated: this option is deprecated.
+#vfat = true
+
+# Supported formats of a configuration drive
+# (list value)
+# Deprecated: this option is deprecated.
+#types = iso,vfat
+
+# Supported configuration drive locations
+# (list value)
+# Deprecated: this option is deprecated.
+#locations = cdrom,hdd,partition
+
+
+[cloudstack]
+# CloudStack Options
+# The base URL where the service looks for metadata
+# (string value)
+# Deprecated: this option is deprecated.
+#metadata_base_url = http://10.1.1.1/
+
+# The port number used by the Password Server.
+# (integer value)
+#password_server_port = 8080
+
+# Whether to disable the validation of HTTPS certificates.
+# (boolean value)
+#https_allow_insecure = false
+
+# The path to a CA_BUNDLE file or directory with certificates of trusted CAs.
+# (string value)
+#https_ca_bundle = <None>
+
+# Add a route for the metadata ip address to the gateway
+# (boolean value)
+#add_metadata_private_ip_route = false
+
+
+[ec2]
+# EC2 Options
+# The base URL where the service looks for metadata
+# (string value)
+# Deprecated: this option is deprecated.
+#metadata_base_url = http://169.254.169.254/
+
+# Add a route for the metadata ip address to the gateway
+# (boolean value)
+# Deprecated: this option is deprecated.
+#add_metadata_private_ip_route = true
+
+# Whether to disable the validation of HTTPS certificates.
+# (boolean value)
+#https_allow_insecure = false
+
+# The path to a CA_BUNDLE file or directory with certificates of trusted CAs.
+# (string value)
+#https_ca_bundle = <None>
+
+
+[maas]
+# MAAS Options
+# The base URL for MaaS metadata
+# (string value)
+# Deprecated: this option is deprecated.
+#metadata_base_url = <None>
+
+# The MaaS OAuth consumer key
+# (string value)
+# Deprecated: this option is deprecated.
+#oauth_consumer_key = 
+
+# The MaaS OAuth consumer secret
+# (string value)
+# Deprecated: this option is deprecated.
+#oauth_consumer_secret = 
+
+# The MaaS OAuth token key
+# (string value)
+# Deprecated: this option is deprecated.
+#oauth_token_key = 
+
+# The MaaS OAuth token secret
+# (string value)
+# Deprecated: this option is deprecated.
+#oauth_token_secret = 
+
+# Whether to disable the validation of HTTPS certificates.
+# (boolean value)
+#https_allow_insecure = false
+
+# The path to a CA_BUNDLE file or directory with certificates of trusted CAs.
+# (string value)
+#https_ca_bundle = <None>
+
+
+[openstack]
+# OpenStack Options
+# The base URL where the service looks for metadata
+# (string value)
+# Deprecated: this option is deprecated.
+#metadata_base_url = http://169.254.169.254/
+
+# Add a route for the metadata ip address to the gateway
+# (boolean value)
+# Deprecated: this option is deprecated.
+#add_metadata_private_ip_route = true
+
+# Whether to disable the validation of HTTPS certificates.
+# (boolean value)
+#https_allow_insecure = false
+
+# The path to a CA_BUNDLE file or directory with certificates of trusted CAs.
+# (string value)
+#https_ca_bundle = <None>
+
+
+[oraclecloud]
+# OracleCloud Options
+# The base URL where the service looks for metadata
+# (string value)
+# Deprecated: this option is deprecated.
+#metadata_base_url = http://169.254.169.254/
+
+# Add a route for the metadata ip address to the gateway
+# (boolean value)
+# Deprecated: this option is deprecated.
+#add_metadata_private_ip_route = true
+
+# Whether to disable the validation of HTTPS certificates.
+# (boolean value)
+#https_allow_insecure = false
+
+# The path to a CA_BUNDLE file or directory with certificates of trusted CAs.
+# (string value)
+#https_ca_bundle = <None>
+
+
+[azure]
+# Azure Options
+# Certificate store name for metadata certificates
+# (string value)
+#transport_cert_store_name = Windows Azure Environment
+
+
+[ovf]
+# Ovf Options
+# Configuration file name
+# (string value)
+#config_file_name = ovf-env.xml
+
+# Look for configuration file in drives with this label
+# (string value)
+#drive_label = OVF ENV
+
+# Namespace prefix for ovf environment
+# (string value)
+#ns = oe
+
+
+[packet]
+# Packet Options
+# The URL where the service looks for metadata
+# (string value)
+#metadata_base_url = https://metadata.packet.net/
+
+# Whether to disable the validation of HTTPS certificates.
+# (boolean value)
+#https_allow_insecure = false
+
+# The path to a CA_BUNDLE file or directory with certificates of trusted CAs.
+# (string value)
+#https_ca_bundle = <None>
+
+
+[vmwareguestinfo]
+# VMware GuestInfo Options
+# The local path where VMware rpctool is found
+# (string value)
+#vmware_rpctool_path = %ProgramFiles%/VMware/VMware Tools/rpctool.exe
+
+
+[gce]
+# GCE Options
+# The base URL where the service looks for metadata
+# (string value)
+#metadata_base_url = http://metadata.google.internal/computeMetadata/v1/
+
+# Whether to disable the validation of HTTPS certificates.
+# (boolean value)
+#https_allow_insecure = false
+
+# The path to a CA_BUNDLE file or directory with certificates of trusted CAs.
+# (string value)
+#https_ca_bundle = <None>
+
+
+[nocloud]
+# NoCloud Options
+# The file name where the service looks formetadata
+# (string value)
+#metadata_file = meta-data
+
+# The file name where the service looks foruserdata
+# (string value)
+#userdata_file = user-data
+
+# The file name where the service looks fornetwork configuration
+# (string value)
+#network_file = network-config
+
+
